@@ -1,0 +1,87 @@
+{
+  "name": "symlink-workspace",
+  "displayName": "Symlink Workspace",
+  "description": "在侧边栏勾选多个子项目目录，并在目标目录中创建软链，便于多项目联合开发。",
+  "version": "0.0.10",
+  "publisher": "men",
+  "repository": {
+    "type": "git",
+    "url": "git@github.com:chengmenlixue/symlink-workspace.git"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onView:symlinkWorkspace.sidebar"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "symlinkWorkspace.refresh",
+        "title": "Symlink Workspace: Refresh"
+      },
+      {
+        "command": "symlinkWorkspace.setSourceRoot",
+        "title": "Symlink Workspace: Add Source Roots"
+      }
+    ],
+    "configuration": {
+      "title": "Symlink Workspace",
+      "properties": {
+        "symlinkWorkspace.nameTemplate": {
+          "type": "string",
+          "default": "{rootName}__{folderName}",
+          "description": "软链目标名称模板。可用变量：{rootName}（源根目录名）、{folderName}（子文件夹名）、{rootPath}（源根目录完整路径）"
+        }
+      }
+    },
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "symlinkWorkspace",
+          "title": "Symlink",
+          "icon": "media/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "symlinkWorkspace": [
+        {
+          "type": "webview",
+          "id": "symlinkWorkspace.sidebar",
+          "name": "工作区软链"
+        }
+      ]
+    },
+    "menus": {
+      "view/title": [
+        {
+          "command": "symlinkWorkspace.setSourceRoot",
+          "when": "view == symlinkWorkspace.sidebar",
+          "group": "navigation"
+        },
+        {
+          "command": "symlinkWorkspace.refresh",
+          "when": "view == symlinkWorkspace.sidebar",
+          "group": "navigation"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.30",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^3.0.0",
+    "typescript": "^5.4.5"
+  }
+}

@@ -1,0 +1,8 @@
+**/.git/**
+**/.vscode/**
+**/src/**
+**/*.map
+**/tsconfig.json
+**/node_modules/**
+**/npm-debug.log
+**/yarn.lock
